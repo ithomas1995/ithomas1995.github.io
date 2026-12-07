@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weavers Production Case Study | Ian Thomas - Producer &amp; Game Developer</title>
+<meta name="description" content="How Ian Thomas planned Weavers: Elemental Arena toward Steam Early Access, and turned a failed Steam review into two code fixes, one settings fix and a regression test.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Shipping Weavers: a production case study">
+<meta property="og:description" content="A failed Steam review, triaged into two code fixes and one settings fix, shipped in the next build.">
+<meta property="og:image" content="../assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0c110d">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="../">Ian Thomas<span>.</span></a>
+    <nav aria-label="Main">
+      <a href="../#work">Work</a>
+      <a class="hide-sm" href="../#about">About</a>
+      <a href="../resume/Ian_Thomas_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
+      <a class="hide-sm" href="../#contact">Contact</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/ian-thomas-a95220228/" target="_blank" rel="noopener">LinkedIn</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="article">
+  <div class="wrap">
+    <a class="back" href="../#work">← Back to work</a>
+    <div class="eyebrow" style="margin-top:28px">Production case study · Weavers: Elemental Arena</div>
+    <h1>Shipping Weavers: a production case study</h1>
+    <p class="dek">How I planned a solo game toward Steam Early Access, and what I did when Steam's review team sent a build back.</p>
+
+    <div class="video"><video src="../assets/video/weavers_trailer.mp4" controls preload="none" poster="../assets/img/weavers-trailer-poster.jpg" aria-label="Weavers: Elemental Arena trailer"></video></div>
+
+    <h2>The plan</h2>
+    <p>I broke the road to Early Access into milestones: online multiplayer, a closed playtest, Steam Next Fest, then Early Access.
+      Wishlists were the critical path, so the store page, trailer and community were early tasks, not launch-week tasks.
+      Every build is versioned and shipped through SteamPipe, so any problem traces back to a specific release.</p>
+
+    <h2>The problem</h2>
+    <p>Steam's review team rejected a build on three points:</p>
+    <ul>
+      <li>The first-launch privacy screen counted as an undeclared license agreement.</li>
+      <li>Controller support was incomplete: some menus couldn't scroll with a gamepad, and there was no way to type a join code without a keyboard.</li>
+      <li>The content survey listed in-game chat, which the game doesn't have.</li>
+    </ul>
+
+    <h2>What I did</h2>
+    <p>I triaged the three points into <strong>two code fixes and one settings fix</strong>. The privacy screen became a one-button
+      notice instead of an accept-or-quit prompt. Menus now follow the controller's focus, and I added a gamepad on-screen keyboard
+      that uses Steam's own keyboard when it's available. The survey answers were corrected.</p>
+    <p>I also added an automated controller test so the problem can't quietly come back. The fixes shipped in the next build, 0.1.15.</p>
+
+    <h2>The result</h2>
+    <p>Full controller support is now a tested feature rather than an assumption, and "never add an accept-or-quit prompt without
+      declaring it" is part of the release checklist.</p>
+
+    <h2>What I'd tell a team</h2>
+    <p>Platform review is a milestone, not a formality. I now budget time for it and run a controller-only pass before every submission.</p>
+
+    <div class="btns">
+      <a class="btn fill" href="https://store.steampowered.com/app/5029760/?utm_source=portfolio" target="_blank" rel="noopener">Wishlist on Steam →</a>
+      <a class="btn ghost" href="../#work">See more work</a>
+    </div>
+  </div>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Ian Thomas · Producer, Project Manager &amp; Game Developer</span><a href="../">Home</a></div></footer>
+</body>
+</html>
